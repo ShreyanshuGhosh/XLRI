@@ -19,12 +19,13 @@ StreamMax, a fast-growing OTT video streaming platform, loses subscribers before
 ## 📁 Repository Structure
 
 ```
-├── TeamName_XGBoost_Pipeline_Final.ipynb   # Main analysis & model notebook
+├── src/Main.ipynb                         # Main analysis & model notebook
 ├── TeamName_Predictions.csv                # Final predictions for 2,000 test users
 ├── TeamName_Presentation.pptx              # Competition presentation (6 slides)
-├── data/
+├── original_data/
 │   ├── ott_train.csv                       # Training data — 8,000 users (with labels)
 │   └── ott_test.csv                        # Test data   — 2,000 users (no labels)
+├── requirements.txt                        # Python dependencies
 └── README.md
 ```
 
@@ -135,11 +136,11 @@ pip install pandas numpy scikit-learn xgboost matplotlib seaborn shap
 git clone https://github.com/your-username/streammax-fatigue-prediction.git
 cd streammax-fatigue-prediction
 
-# 2. Place data files in /data
+# 2. Place data files in /original_data
 #    ott_train.csv and ott_test.csv
 
-# 3. Launch notebook
-jupyter notebook TeamName_XGBoost_Pipeline_Final.ipynb
+# 3. Launch notebook (via uv)
+uv run jupyter notebook src/Main.ipynb
 
 # 4. Run all cells — predictions saved automatically as:
 #    TeamName_Predictions.csv
@@ -203,6 +204,15 @@ Users are bucketed into 4 tiers based on predicted probability:
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-blue)
 ![Pandas](https://img.shields.io/badge/Pandas-latest-blue)
 ![SHAP](https://img.shields.io/badge/SHAP-explainability-green)
+![uv](https://img.shields.io/badge/managed%20by-uv-blue?logo=python)
+
+---
+
+## ⚙️ Kernel Configuration
+
+The notebook is configured to use the `.venv` kernel managed by `uv`. 
+
+When running via `uv run jupyter notebook`, the environment is automatically synchronized based on `pyproject.toml`. If you open the notebook in an IDE (like VS Code), ensure you select the Python interpreter from the `.venv` directory. The `ipykernel` package is included in the project dependencies to facilitate this seamless integration.
 
 ---
 
